@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Congratulations Graduate 🌷</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      cursor:none;
+    }
+
+.photo-img{
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background: linear-gradient(180deg,#ffeef5,#fff7fb,#ffe4ef);
+      overflow-x:hidden;
+      color:#6b4b5d;
+      position:relative;
+    }
+
+    /* Background Glow */
+    body::before{
+      content:"";
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,192,203,.35), transparent 20%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.6), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(255,182,193,.35), transparent 25%);
+      z-index:-2;
+    }
+
+    section{
+      min-height:100vh;
+      padding:100px 10%;
+      position:relative;
+    }
+
+    h1,h2{
+      font-family:'Great Vibes',cursive;
+    }
+
+    /* Floating Petals */
+    .petal{
+      position:fixed;
+      top:-50px;
+      width:20px;
+      height:20px;
+      background:pink;
+      border-radius:50% 50% 50% 0;
+      opacity:0.5;
+      animation:fall linear infinite;
+      z-index:-1;
+    }
+
+    @keyframes fall{
+      0%{
+        transform:translateY(-50px) rotate(0deg);
+      }
+      100%{
+        transform:translateY(120vh) translateX(100px) rotate(360deg);
+      }
+    }
+
+    /* Cursor Sparkle */
+    .sparkle{
+      position:fixed;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:white;
+      pointer-events:none;
+      box-shadow:0 0 10px #fff;
+      animation:sparkleFade 1s linear forwards;
+      z-index:9999;
+    }
+
+    @keyframes sparkleFade{
+      to{
+        transform:scale(0);
+        opacity:0;
+      }
+    }
+
+    /* Navbar */
+    nav{
+      position:fixed;
+      top:20px;
+      left:50%;
+      transform:translateX(-50%);
+      width:90%;
+      max-width:1100px;
+      backdrop-filter:blur(12px);
+      background:rgba(255,255,255,0.25);
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:50px;
+      padding:15px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      box-shadow:0 8px 32px rgba(255,182,193,.2);
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#b65b7c;
+      margin-left:20px;
+      font-weight:500;
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero-text h1{
+      font-size:5rem;
+      color:#ff7da8;
+      line-height:1.1;
+    }
+
+    .hero-text p{
+      margin-top:20px;
+      font-size:1.2rem;
+      line-height:1.8;
+      max-width:600px;
+    }
+
+    .you-did-it{
+      margin-top:20px;
+      font-size:2rem;
+      color:#ff9fc0;
+      animation:float 2s ease-in-out infinite;
+      font-weight:600;
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .bouquet{
+      position:relative;
+      width:320px;
+      height:320px;
+    }
+
+    /* Tulips */
+    .flower{
+      position:absolute;
+      bottom:0;
+      animation:sway 4s ease-in-out infinite;
+      transform-origin:bottom center;
+    }
+
+    .stem{
+      width:6px;
+      height:120px;
+      background:#77c48b;
+      margin:auto;
+      border-radius:10px;
+    }
+
+    .tulip{
+      width:60px;
+      height:70px;
+      background:#ff9fc0;
+      border-radius:50% 50% 40% 40%;
+      position:relative;
+      margin:auto;
+      box-shadow:0 0 20px rgba(255,192,203,.7);
+    }
+
+    .tulip::before,
+    .tulip::after{
+      content:"";
+      position:absolute;
+      width:30px;
+      height:45px;
+      background:#ffb7d0;
+      border-radius:50%;
+      top:-8px;
+    }
+
+    .tulip::before{
+      left:-8px;
+    }
+
+    .tulip::after{
+      right:-8px;
+    }
+
+    .flower:nth-child(1){left:20px;}
+    .flower:nth-child(2){left:120px; animation-delay:1s;}
+    .flower:nth-child(3){left:220px; animation-delay:2s;}
+
+    @keyframes sway{
+      0%,100%{transform:rotate(-3deg);}
+      50%{transform:rotate(3deg);}
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* Cards */
+    .glass-card{
+      backdrop-filter:blur(14px);
+      background:rgba(255,255,255,0.25);
+      border:1px solid rgba(255,255,255,0.4);
+      border-radius:30px;
+      padding:40px;
+      box-shadow:0 8px 32px rgba(255,182,193,.2);
+    }
+
+    /* Message Section */
+    .message-section{
+      text-align:center;
+    }
+
+    .message-section h2{
+      font-size:4rem;
+      color:#ff7da8;
+      margin-bottom:30px;
+    }
+
+    .message{
+      max-width:800px;
+      margin:auto;
+      font-size:1.1rem;
+      line-height:2;
+    }
+
+    .heart{
+      position:absolute;
+      color:#ff94b6;
+      animation:heartFloat 6s linear infinite;
+      opacity:0.5;
+    }
+
+    @keyframes heartFloat{
+      from{
+        transform:translateY(0);
+        opacity:0;
+      }
+      to{
+        transform:translateY(-400px);
+        opacity:1;
+      }
+    }
+
+    .photos{
+      display:flex;
+      gap:30px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:50px;
+    }
+
+    .polaroid{
+      width:220px;
+      height:260px;
+      background:white;
+      border-radius:15px;
+      padding:15px;
+      transform:rotate(-3deg);
+      box-shadow:0 10px 25px rgba(0,0,0,.1);
+      transition:.4s;
+    }
+
+    .polaroid:hover{
+      transform:rotate(0deg) scale(1.05);
+    }
+
+    .photo{
+      height:180px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#ffd4e5,#fff);
+    }
+
+    .caption{
+      margin-top:15px;
+      font-family:'Great Vibes',cursive;
+      font-size:1.6rem;
+      color:#d36d92;
+    }
+
+    /* Achievement */
+    .timeline{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    .timeline-card{
+      padding:30px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.3);
+      backdrop-filter:blur(10px);
+      transition:.4s;
+      border:1px solid rgba(255,255,255,0.5);
+    }
+
+    .timeline-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 35px rgba(255,182,193,.25);
+    }
+
+    .timeline-card h3{
+      color:#ff7da8;
+      margin-bottom:15px;
+    }
+
+    /* Flower Garden */
+    .garden{
+      display:flex;
+      justify-content:center;
+      gap:60px;
+      flex-wrap:wrap;
+      margin-top:70px;
+    }
+
+    .garden .flower:hover .tulip{
+      box-shadow:0 0 35px #ff9fc0;
+      transform:scale(1.05);
+    }
+
+    /* Final */
+    .final{
+      text-align:center;
+    }
+
+    .final h2{
+      font-size:5rem;
+      color:#ff7da8;
+    }
+
+    .final p{
+      margin-top:20px;
+      font-size:1.2rem;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:40px;
+      padding:18px 40px;
+      border-radius:50px;
+      border:none;
+      background:linear-gradient(135deg,#ff9fc0,#ffc7da);
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      text-decoration:none;
+      transition:.4s;
+      box-shadow:0 10px 25px rgba(255,182,193,.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 15px 35px rgba(255,182,193,.45);
+    }
+
+    /* Music Button */
+    .music-btn{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      z-index:999;
+      border:none;
+      border-radius:50%;
+      width:60px;
+      height:60px;
+      background:rgba(255,255,255,0.3);
+      backdrop-filter:blur(10px);
+      font-size:1.5rem;
+      cursor:pointer;
+      box-shadow:0 5px 20px rgba(255,182,193,.3);
+    }
+
+    /* Fade In */
+    .fade{
+      opacity:0;
+      transform:translateY(40px);
+      transition:all 1s ease;
+    }
+
+    .fade.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:768px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:3.5rem;
+      }
+
+      .message-section h2,
+      .final h2{
+        font-size:3rem;
+      }
+
+      nav{
+        padding:15px 20px;
+      }
+
+      nav a{
+        font-size:.9rem;
+        margin-left:10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Petals -->
+  <script>
+    for(let i=0;i<25;i++){
+      const petal=document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left=Math.random()*100+'vw';
+      petal.style.animationDuration=(5+Math.random()*8)+'s';
+      petal.style.opacity=Math.random();
+      petal.style.background=[
+        '#ffc0cb',
+        '#ffb6c1',
+        '#ffd6e7',
+        '#ffe4ef'
+      ][Math.floor(Math.random()*4)];
+      document.body.appendChild(petal);
+    }
+  </script>
+
+  <!-- Navbar -->
+  <nav>
+    <h3 style="color:#ff7da8;">🌷 Graduation Surprise</h3>
+    <div>
+      <a href="#hero">Home</a>
+      <a href="#message">Message</a>
+      <a href="#journey">Journey</a>
+      <a href="#garden">Tulips</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>
+          Congratulations,<br>
+          Nhica! 🌷🎓
+        </h1>
+
+        <p>
+          I’m really proud of you and all the hard work you’ve done.
+          You deserve all the happiness and success coming your way.
+        </p>
+
+        <div class="you-did-it">
+          ✨ You did it! ✨
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="bouquet">
+
+          <div class="flower">
+            <div class="tulip"></div>
+            <div class="stem"></div>
+          </div>
+
+          <div class="flower">
+            <div class="tulip"></div>
+            <div class="stem"></div>
+          </div>
+
+          <div class="flower">
+            <div class="tulip"></div>
+            <div class="stem"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message -->
+  <section id="message" class="message-section fade">
+
+    <div class="glass-card">
+
+      <h2>Sweet Message 💌</h2>
+
+      <p class="message">
+        Watching you reach this moment is honestly so beautiful.
+        All the sleepless nights, hard work, sacrifices, and effort —
+        they all bloomed into something amazing today.
+        <br><br>
+        I hope you always remember how capable, strong, and inspiring you are.
+        This is only the beginning of even brighter days ahead.
+        Keep shining like the prettiest tulip in spring 🌷
+      </p>
+
+      <div class="photos">
+
+        <div class="polaroid">
+          <img src="nhica.jpg" class="photo-img">
+          <div class="caption">Beautiful Memories ✨</div>
+        </div>
+
+        <div class="polaroid">
+          <img src="hehecat.jpg" class="photo-img">
+          <div class="caption">Proud of You 🌸</div>
+        </div>
+
+        <div class="polaroid">
+          <img src="nhica2.jpg" class="photo-img">
+          <div class="caption">Dream Big 🎓</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Journey -->
+  <section id="journey" class="fade">
+
+    <h2 style="font-size:4rem;color:#ff7da8;text-align:center;">
+      Your Journey 🎓
+    </h2>
+
+    <div class="timeline">
+
+      <div class="timeline-card">
+        <h3>🌸 First Steps</h3>
+        <p>
+          Every beginning starts with courage.
+          You kept moving forward no matter what.
+        </p>
+      </div>
+
+      <div class="timeline-card">
+        <h3>📚 Hard Work</h3>
+        <p>
+          Endless studying, projects, stress, and determination —
+          all worth it today.
+        </p>
+      </div>
+
+      <div class="timeline-card">
+        <h3>✨ Growth</h3>
+        <p>
+          You became wiser, stronger, and more beautiful through every challenge.
+        </p>
+      </div>
+
+      <div class="timeline-card">
+        <h3>🎓 Graduation Day</h3>
+        <p>
+          The moment you finally wear your cap proudly and celebrate your success.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Garden -->
+  <section id="garden" class="fade">
+
+    <h2 style="font-size:4rem;color:#ff7da8;text-align:center;">
+      Pink Tulip Garden 🌷
+    </h2>
+
+    <div class="garden">
+
+      <div class="flower">
+        <div class="tulip"></div>
+        <div class="stem"></div>
+      </div>
+
+      <div class="flower">
+        <div class="tulip"></div>
+        <div class="stem"></div>
+      </div>
+
+      <div class="flower">
+        <div class="tulip"></div>
+        <div class="stem"></div>
+      </div>
+
+      <div class="flower">
+        <div class="tulip"></div>
+        <div class="stem"></div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Final -->
+  <section class="final fade">
+
+    <div class="glass-card">
+
+      <h2>I’m Proud of You 🌷</h2>
+
+      <p>
+        No matter where life takes you next,
+        I hope you always remember how special and amazing you are.
+        Congratulations again, Nhica 💖
+      </p>
+
+      <a href="#" class="btn">
+        For My Favorite Graduate 🌷
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7d1f3f4f65.mp3?filename=beautiful-piano-ambient-110624.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicToggle">🎵</button>
+
+  <!-- Hearts -->
+  <script>
+    setInterval(()=>{
+      const heart=document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML='💗';
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.bottom='0';
+      heart.style.fontSize=(15+Math.random()*20)+'px';
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      },6000);
+    },700);
+  </script>
+
+  <!-- Music -->
+  <script>
+    const music=document.getElementById('bgMusic');
+    const btn=document.getElementById('musicToggle');
+
+    let playing=false;
+
+    btn.addEventListener('click',()=>{
+      if(!playing){
+        music.play();
+        btn.innerHTML='🎶';
+      }else{
+        music.pause();
+        btn.innerHTML='🎵';
+      }
+      playing=!playing;
+    });
+  </script>
+
+  <!-- Cursor Sparkles -->
+  <script>
+    document.addEventListener('mousemove',(e)=>{
+      const sparkle=document.createElement('div');
+      sparkle.classList.add('sparkle');
+
+      sparkle.style.left=e.clientX+'px';
+      sparkle.style.top=e.clientY+'px';
+
+      document.body.appendChild(sparkle);
+
+      setTimeout(()=>{
+        sparkle.remove();
+      },1000);
+    });
+  </script>
+
+  <!-- Fade Animations -->
+  <script>
+    const fades=document.querySelectorAll('.fade');
+
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    fades.forEach(fade=>{
+      observer.observe(fade);
+    });
+  </script>
+
+</body>
+</html>
